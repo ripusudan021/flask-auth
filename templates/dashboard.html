@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block body%}
+<div class="min-h-screen flex items-center justify-center p-6">
+    <div
+        class="w-full max-w-xl rounded-3xl bg-white/95 backdrop-blur-md shadow-[0_20px_60px_rgba(0,0,0,0.15)] p-10 flex flex-col gap-10">
+    <div class="space-y-2.5">        
+        <h1 class="font-semibold text-2xl" >Welcome, {{username}}</h1>
+        <p>Welcome to your Dashboard</p>
+    </div>
+    <a href="{{url_for('logout')}}" class="btn btn-logout text-center btn btn-login w-full rounded-xl bg-linear-to-r from-violet-500 to-indigo-500 py-3 text-white font-semibold transition hover:scale-[1.02]" >Logout</a>
+    </div>
+</div>
+{%endblock body%}

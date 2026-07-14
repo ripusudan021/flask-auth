@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{url_for('static',filename='css/output.css')}}">
+    <link rel="shortcut icon" href="{{url_for('static',filename = 'uploads/main-lock.svg')}}" type="image/x-icon">
+    {% block head %}{%endblock head%}
+</head>
+<body class="relative min-h-screen overflow-hidden bg-[linear-gradient(135deg,#8B5CF6_0%,#7B8DFD_50%,#7DD3FC_100%)]">
+     {% block body %}{%endblock body %}
+     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

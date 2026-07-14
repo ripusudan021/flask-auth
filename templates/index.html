@@ -1,0 +1,59 @@
+{% extends "base.html"%}
+{% block head %}
+<title>Flask Authentication</title>
+{%endblock head%}
+{% block body %}
+<div class="min-h-screen flex items-center justify-center p-6">
+    <div
+        class="w-full max-w-xl rounded-3xl bg-white/95 backdrop-blur-md shadow-[0_20px_60px_rgba(0,0,0,0.15)] p-10 flex flex-col gap-10">
+        <div class="extra flex flex-col justify-center items-center">
+            <img src="{{url_for('static',filename = 'uploads/main-lock.svg')}}" alt="" class="w-16 rounded-3xl">
+            <h1 class="text-3xl font-semibold text-gray-900">
+                Welcome Back
+            </h1>
+            <p class="text-gray-500 mt-2">
+                Login to continue to your account
+            </p>
+        </div>
+        <div class="form">
+            <form id="auth-form" action="{{url_for('login')}}" method="post" class="flex flex-col space-y-5"
+                data-login-url="{{ url_for('login') }}" data-register-url="{{ url_for('register') }}">
+                <div class="">
+                    <label for="username" class="font-medium">Username</label>
+                    <div
+                        class="flex border border-gray-300 rounded-2xl h-12 px-1 transition focus-within:border-violet-500">
+                        <img src="{{url_for('static',filename = 'uploads/person.svg')}}" alt="profile-icon"
+                            class="w-8 h-8 ml-4 mr-2 self-center">
+                        <input type="text" name="username" placeholder="Enter your username"
+                            class="w-full bg-transparent outline-none border-none focus:outline-none focus:ring-0 px-2 placeholder:text-gray-400">
+                    </div>
+                </div>
+                <div class="">
+                    <label for="password" class="font-medium">Password</label>
+                    <div
+                        class="flex border border-gray-300 rounded-2xl h-12 px-1 transition focus-within:border-violet-500">
+                        <img src="{{url_for('static',filename = 'uploads/lock.svg')}}" alt="lock-icon"
+                            class="w-8 h-8 ml-4 mr-2 self-center">
+                        <input type="password" name="password" id="password" placeholder="Enter your password"
+                            class="w-full bg-transparent outline-none border-none focus:outline-none focus:ring-0 px-2 placeholder:text-gray-400">
+                        <img 
+                            src="{{url_for('static',filename = 'uploads/visibility.svg')}}"
+                            data-eye="{{ url_for('static', filename='uploads/visibility.svg') }}"
+                            data-eye-Off="{{ url_for('static', filename='uploads/visibility-off.svg') }}" alt="eye"
+                            id="eye" class="w-6 h-6 mr-2 self-center cursor-pointer" onclick="showPassword()">
+                    </div>
+                </div>
+                <div class="btns flex flex-col space-y-5">
+                    <input type="submit" value="Login"
+                        class="btn btn-login w-full rounded-xl bg-linear-to-r from-violet-500 to-indigo-500 py-3 text-white font-semibold transition hover:scale-[1.02] cursor-pointer">
+                    <input type="button" value="Register"
+                        class="btn btn-register w-full rounded-xl border border-violet-500 py-3 text-violet-500 font-semibold transition hover:scale-[1.02] cursor-pointer"
+                        onclick="setActionForm('register')">
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+{%endblock body%}
