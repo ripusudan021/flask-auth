@@ -1,0 +1,64 @@
+# =========================
+# Python
+# =========================
+
+# Virtual environment
+env/
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# =========================
+# Flask
+# =========================
+
+# Flask instance folder
+instance/
+
+# =========================
+# Node.js
+# =========================
+
+node_modules/
+
+# =========================
+# Environment / Secrets
+# =========================
+
+.env
+.env.*
+!.env.example
+
+# API keys / secret files
+api_key.py
+
+# =========================
+# Uploaded / generated files
+# =========================
+
+static/uploads/
+uploads/
+
+# =========================
+# IDE / Editor
+# =========================
+
+.vscode/
+.idea/
+
+# =========================
+# OS generated files
+# =========================
+
+.DS_Store
+Thumbs.db
+
+# =========================
+# Logs
+# =========================
+
+*.log

@@ -1,4 +1,4 @@
-{% extends "base.html"%}
+ {% extends "base.html"%}
 {% block head %}
 <title>Flask Authentication</title>
 {%endblock head%}
@@ -48,7 +48,12 @@
                         class="btn btn-login w-full rounded-xl bg-linear-to-r from-violet-500 to-indigo-500 py-3 text-white font-semibold transition hover:scale-[1.02] cursor-pointer">
                     <input type="button" value="Register"
                         class="btn btn-register w-full rounded-xl border border-violet-500 py-3 text-violet-500 font-semibold transition hover:scale-[1.02] cursor-pointer"
-                        onclick="setActionForm('register')">
+                        onClick="setActionForm('register')">
+                    <input
+    type="button"
+    value="Login with Google"
+    class="btn btn-register w-full rounded-xl border border-violet-500 py-3 text-violet-500 font-semibold transition hover:scale-[1.02] cursor-pointer"
+    onclick="window.location.href='{{ url_for('login_google') }}'">
                 </div>
             </form>
         </div>
